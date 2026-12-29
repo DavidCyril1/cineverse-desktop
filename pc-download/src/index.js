@@ -70,6 +70,9 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:800;margin:0 0 12px}
 .btn:hover{background:var(--amber2)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:#3a4152;background:var(--panel2)}
+.row.recommended{background:rgba(244,182,63,.07);box-shadow:inset 3px 0 0 var(--amber)}
+.detect-note{display:none;max-width:640px;margin:18px auto 0;background:rgba(244,182,63,.1);border:1px solid rgba(244,182,63,.45);color:var(--text);border-radius:12px;padding:14px 18px;font-size:15px}
+.detect-note.show{display:block}
 .badge{display:inline-block;background:rgba(244,182,63,.14);color:var(--amber);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;margin-left:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
@@ -88,15 +91,16 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 </style></head><body>
 <header><div class="wrap"><nav>
 <a class="brand" href="/">${LOGO}Cinverse</a>
-<div class="navlinks"><a class="site" href="https://cinverse.com.ng">Watch online</a><a href="#versions">Versions</a><a class="navdl" href="${DL.x64}">Download</a></div>
+<div class="navlinks"><a class="site" href="https://cinverse.com.ng">Watch online</a><a href="#versions">Versions</a><a class="navdl" id="nav-dl" href="${DL.x64}">Download</a></div>
 </nav></div></header>
 <main class="wrap">
 <div class="hero">
 <span class="eyebrow"><b>New</b> &nbsp;Cinverse for Windows</span>
 <h1>Download Cinverse for <span class="amber">Windows PC</span></h1>
 <p class="lede">Movies, series, live football and downloads in one desktop app. Sign in with your Cinverse account — your VIP and watchlist come with you.</p>
-<a class="bigbtn" href="${DL.x64}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>Download for Windows</a>
-<p class="hero-meta">Free · v1.1.1 · Windows 10/11 64-bit · 79 MB · Auto-updates</p>
+<a class="bigbtn" id="hero-dl" href="${DL.x64}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg><span id="hero-dl-label">Download for Windows</span></a>
+<p class="hero-meta" id="hero-meta">Free · v1.1.1 · Windows 10/11 64-bit · 79 MB · Auto-updates</p>
+<p class="detect-note" id="detect-note" role="status"></p>
 </div>
 <div class="stage">${LOGO}<div class="word">CINVERSE</div><p class="tag">Your cinema, now on your PC.</p></div>
 <section>
@@ -113,10 +117,10 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 </section>
 <section id="versions">
 <h2>Pick your version</h2>
-<p class="sect-sub">Not sure which one? Most modern PCs are 64-bit. Portable builds run without installing.</p>
+<p class="sect-sub" id="versions-sub">Not sure which one? Most modern PCs are 64-bit. Portable builds run without installing.</p>
 <div class="rows">
-<div class="row"><div><h3>Windows 10 / 11 — 64-bit<span class="badge">Recommended</span></h3><p>Setup EXE · v1.1.1 · 79 MB · Auto-update</p></div><div class="actions"><a class="btn" href="${DL.x64}">Download Setup</a><a class="btn ghost" href="${DL.px64}">Portable · 79 MB</a></div></div>
-<div class="row"><div><h3>Windows 10 / 11 — 32-bit</h3><p>Setup EXE · v1.1.1 · 73 MB · Auto-update</p></div><div class="actions"><a class="btn" href="${DL.ia32}">Download Setup</a><a class="btn ghost" href="${DL.pia32}">Portable · 73 MB</a></div></div>
+<div class="row" id="row-x64"><div><h3>Windows 10 / 11 — 64-bit<span class="badge" id="badge-x64">Recommended</span></h3><p>Setup EXE · v1.1.1 · 79 MB · Auto-update</p></div><div class="actions"><a class="btn" href="${DL.x64}">Download Setup</a><a class="btn ghost" href="${DL.px64}">Portable · 79 MB</a></div></div>
+<div class="row" id="row-ia32"><div><h3>Windows 10 / 11 — 32-bit<span class="badge" id="badge-ia32" hidden>Recommended for your PC</span></h3><p>Setup EXE · v1.1.1 · 73 MB · Auto-update</p></div><div class="actions"><a class="btn" href="${DL.ia32}">Download Setup</a><a class="btn ghost" href="${DL.pia32}">Portable · 73 MB</a></div></div>
 </div>
 </section>
 <section>
@@ -128,12 +132,106 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--text
 <div class="closing">
 <h2>Ready when you are</h2>
 <p>Install Cinverse on your PC and pick up right where you left off.</p>
-<a class="bigbtn" href="${DL.x64}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>Download Cinverse</a>
-<p class="hero-meta">Free · Windows 10/11 · v1.1.1</p>
+<a class="bigbtn" id="closing-dl" href="${DL.x64}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg><span id="closing-dl-label">Download Cinverse</span></a>
+<p class="hero-meta" id="closing-meta">Free · Windows 10/11 · v1.1.1</p>
 </div>
 </main>
 <footer><div class="wrap foot"><span>© Cinverse</span><span><a href="https://cinverse.com.ng">cinverse.com.ng</a> · <a href="#versions">All versions</a></span></div></footer>
-</body></html>`;
+<script>
+(function () {
+  var DL = { x64: "${DL.x64}", ia32: "${DL.ia32}" };
+  var ua = navigator.userAgent || "";
+  function $(id) { return document.getElementById(id); }
+  function setDownload(href, label, meta) {
+    ["hero-dl", "closing-dl", "nav-dl"].forEach(function (id) { var el = $(id); if (el) el.href = href; });
+    var hl = $("hero-dl-label"); if (hl) hl.textContent = label;
+    var cl = $("closing-dl-label"); if (cl) cl.textContent = label;
+    var hm = $("hero-meta"); if (hm) hm.textContent = meta;
+    var cm = $("closing-meta"); if (cm) cm.textContent = meta;
+  }
+  function recommend(arch) {
+    ["x64", "ia32"].forEach(function (a) {
+      var row = $("row-" + a), badge = $("badge-" + a);
+      if (row) row.classList.toggle("recommended", a === arch);
+      if (badge) { badge.hidden = a !== arch; if (a === arch) badge.textContent = "Recommended for your PC"; }
+    });
+    var sub = $("versions-sub");
+    if (sub && arch) sub.textContent = "We detected your PC and highlighted the right version below. Portable builds run without installing.";
+  }
+  function note(text) {
+    var n = $("detect-note");
+    if (n && text) { n.textContent = text; n.classList.add("show"); }
+  }
+  function apply(info) {
+    var platform = (info.platform || "").toLowerCase();
+    var isWindows = platform === "windows" || /Windows NT|Win64|Win32|WOW64/.test(ua);
+    var isMobile = /Android|iPhone|iPad|iPod/.test(ua) || info.mobile === true;
+    if (isWindows && !isMobile) {
+      // Windows version from UA (NT x.y); platformVersion refines 10 vs 11.
+      var nt = ua.match(/Windows NT (\\d+)\\.(\\d+)/);
+      var ntVer = nt ? parseFloat(nt[1] + "." + nt[2]) : null;
+      var oldNames = { "6.1": "Windows 7", "6.2": "Windows 8", "6.3": "Windows 8.1", "6.0": "Windows Vista" };
+      if (ntVer !== null && ntVer < 10) {
+        var oldName = oldNames[nt[1] + "." + nt[2]] || "an older version of Windows";
+        setDownload("#versions", "Windows 10/11 required",
+          "Detected: " + oldName + " · Cinverse for PC needs Windows 10 or 11");
+        note("Your PC is running " + oldName + ". The Cinverse desktop app needs Windows 10 or 11, so it will not run on this PC. You can still watch on the web at cinverse.com.ng.");
+        recommend(null);
+        return;
+      }
+      var winName = "Windows";
+      var pv = parseInt((info.platformVersion || "").split(".")[0], 10);
+      if (!isNaN(pv) && pv >= 13) winName = "Windows 11";
+      else if (ntVer === 10) winName = "Windows 10/11";
+      var bitness = String(info.bitness || "");
+      var archName = (info.architecture || "").toLowerCase();
+      var is64 = bitness === "64" || archName === "x86_64" || archName === "arm64" ||
+                 /Win64|WOW64|x86_64|amd64/i.test(ua);
+      var is32 = bitness === "32" || archName === "x86";
+      if (!is64 && !is32 && /Win32/.test(ua)) is32 = true; // 32-bit Windows, no WOW64 marker
+      if (is32 && !is64) {
+        setDownload(DL.ia32, "Download for Windows (32-bit)",
+          "Detected: " + winName + " 32-bit · Free · v1.1.1 · 73 MB · Auto-updates");
+        recommend("ia32");
+      } else {
+        setDownload(DL.x64, "Download for Windows (64-bit)",
+          "Detected: " + winName + " 64-bit · Free · v1.1.1 · 79 MB · Auto-updates");
+        recommend("x64");
+      }
+      return;
+    }
+    // Non-Windows: keep Windows options, say so plainly.
+    var osName = "your device";
+    if (/Android/.test(ua)) osName = "Android";
+    else if (/iPhone|iPad|iPod/.test(ua) || platform === "ios") osName = "iOS";
+    else if (/Macintosh|Mac OS X/.test(ua) || platform === "macos") osName = "macOS";
+    else if (/Linux/.test(ua) || platform === "linux") osName = "Linux";
+    else if (/CrOS/.test(ua) || platform === "chrome os") osName = "ChromeOS";
+    setDownload("#versions", "Download for Windows",
+      "Detected: " + osName + " · Cinverse for PC is for Windows 10/11");
+    note("Cinverse for PC is a Windows 10/11 app. On " + osName + ", watch on the web at cinverse.com.ng, or open this page on your Windows PC to download.");
+    recommend(null);
+  }
+  var fallback = { platform: "", platformVersion: "", architecture: "", bitness: "", mobile: false };
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData
+      .getHighEntropyValues(["architecture", "bitness", "platform", "platformVersion"])
+      .then(function (v) {
+        apply({
+          platform: v.platform || navigator.userAgentData.platform || "",
+          platformVersion: v.platformVersion || "",
+          architecture: v.architecture || "",
+          bitness: v.bitness || "",
+          mobile: navigator.userAgentData.mobile === true
+        });
+      })
+      .catch(function () { apply(fallback); });
+  } else {
+    apply(fallback);
+  }
+})();
+</script>
+</body></html>`;;
 export default {
   async fetch(request) {
     const url = new URL(request.url);
