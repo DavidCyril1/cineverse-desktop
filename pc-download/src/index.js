@@ -1,8 +1,11 @@
 const R = "https://github.com/DavidCyril1/cineverse-desktop/releases/download";
 const DL = {
-  x64: `${R}/v1.1.1/Cinverse-Setup-1.1.1-x64.exe`,
-  ia32: `${R}/v1.1.1/Cinverse-Setup-1.1.1-ia32.exe`,
-  win7: `${R}/win7-v1.1.1/Cinverse-Setup-Win7-32bit.exe`,
+  x64: "https://u.pone.rs/dsjcwrzx.zip", // pone permanent (zip contains exe)
+  gx64: `${R}/v1.1.1/Cinverse-Setup-1.1.1-x64.exe`,
+  ia32: "https://u.pone.rs/fpuwpzkw.zip",
+  gia32: `${R}/v1.1.1/Cinverse-Setup-1.1.1-ia32.exe`,
+  win7: "https://u.pone.rs/dmnkgbft.zip",
+  gwin7: `${R}/win7-v1.1.1/Cinverse-Setup-Win7-32bit.exe`,
   px64: `${R}/v1.1.1/Cinverse-Portable-1.1.1-x64.exe`,
   pia32: `${R}/v1.1.1/Cinverse-Portable-1.1.1-ia32.exe`,
 };
@@ -49,7 +52,7 @@ footer{border-top:1px solid #18233c;padding:34px 0;color:#7d8aa3;display:flex;ju
 <h1>Your cinema,<br>now on <span>your PC.</span></h1>
 <p class="sub">Movies, series, live football and downloads in one fast desktop app. Install Cinverse on Windows and pick up right where you left off — big screen, zero browser tabs.</p>
 <a class="cta" href="${DL.x64}">⬇ Download for Windows</a>
-<p class="meta">Free · v1.1.1 · Windows 10/11 64-bit · 79 MB · Auto-updates</p>
+<p class="meta">Free · v1.1.1 · Windows 10/11 64-bit · 79 MB ZIP · Auto-updates</p>
 </div><div class="mock"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;Cinverse — Desktop</div>
 <div class="screen"><h3>Good evening 🍿</h3><p>Trending movies, series and live football — ready when you are.</p>
 <div class="posters"><div class="poster p1">Movies</div><div class="poster p2">Series</div><div class="poster p3">Live Football</div><div class="poster p4">Downloads</div></div></div></div>
@@ -65,11 +68,11 @@ footer{border-top:1px solid #18233c;padding:34px 0;color:#7d8aa3;display:flex;ju
 </div></div></section>
 <section id="download" style="background:#090d17"><div class="wrap"><h2>Download Cinverse</h2><p class="lead">Pick the version for your Windows. Not sure? Most modern PCs are 64-bit.</p>
 <div class="dl">
-<div class="card"><div class="ver">RECOMMENDED</div><h3>Windows 10 / 11 · 64-bit</h3><p class="size">Setup · v1.1.1 · 79 MB · Auto-update</p><a class="btn main" href="${DL.x64}">⬇ Download Setup</a><p class="size" style="margin-top:14px">No install? <a href="${DL.px64}" style="color:#5eead4;font-weight:700">Portable 64-bit (79 MB)</a></p></div>
-<div class="card"><div class="ver">32-BIT</div><h3>Windows 10 / 11 · 32-bit</h3><p class="size">Setup · v1.1.1 · 73 MB · Auto-update</p><a class="btn" href="${DL.ia32}">⬇ Download Setup</a><p class="size" style="margin-top:14px">No install? <a href="${DL.pia32}" style="color:#5eead4;font-weight:700">Portable 32-bit (73 MB)</a></p></div>
-<div class="card"><div class="ver">LEGACY</div><h3>Windows 7 · 32-bit</h3><p class="size">Setup · Win7 Edition · 62 MB</p><a class="btn" href="${DL.win7}">⬇ Download Win7 Setup</a><p class="size" style="margin-top:14px">Made for older PCs that can't run the modern build.</p></div>
+<div class="card"><div class="ver">RECOMMENDED</div><h3>Windows 10 / 11 · 64-bit</h3><p class="size">Setup ZIP · v1.1.1 · 79 MB · Auto-update</p><a class="btn main" href="${DL.x64}">⬇ Download Setup</a><p class="size" style="margin-top:14px">No install? <a href="${DL.px64}" style="color:#5eead4;font-weight:700">Portable 64-bit (79 MB)</a></p></div>
+<div class="card"><div class="ver">32-BIT</div><h3>Windows 10 / 11 · 32-bit</h3><p class="size">Setup ZIP · v1.1.1 · 73 MB · Auto-update</p><a class="btn" href="${DL.ia32}">⬇ Download Setup</a><p class="size" style="margin-top:14px">No install? <a href="${DL.pia32}" style="color:#5eead4;font-weight:700">Portable 32-bit (73 MB)</a></p></div>
+<div class="card"><div class="ver">LEGACY</div><h3>Windows 7 · 32-bit</h3><p class="size">Setup ZIP · Win7 Edition · 62 MB</p><a class="btn" href="${DL.win7}">⬇ Download Win7 Setup</a><p class="size" style="margin-top:14px">Made for older PCs that can't run the modern build.</p></div>
 </div>
-<p class="lead" style="margin-top:28px;font-size:14px">Windows may show a SmartScreen “unknown publisher” note on first install — choose <b>More info → Run anyway</b>. Cinverse is not code-signed yet.</p>
+<p class="lead" style="margin-top:28px;font-size:14px">Downloads are ZIP files — extract, then run the Setup EXE inside. GitHub Releases mirror the same installers and power auto-update. Windows may show a SmartScreen “unknown publisher” note on first install — choose <b>More info → Run anyway</b>. Cinverse is not code-signed yet.</p>
 </div></section>
 <section><div class="wrap"><div class="premier"><div><h2>Premier service, everywhere</h2>
 <p>One Cinverse account across phone, web and PC. Your VIP, watchlist and downloads stay in sync with the service you already use — the desktop app is simply the most comfortable seat in the house.</p></div>
