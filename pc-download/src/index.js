@@ -1,10 +1,22 @@
-const R = "https://github.com/DavidCyril1/cineverse-desktop/releases/download";
+// Branded download URLs: pc.cinverse.com.ng/releases/download/<tag>/<file>
+// The Worker validates against this allowlist, then 302-redirects to the
+// matching GitHub Release asset (which also powers auto-update).
+const GH_RELEASES = "https://github.com/DavidCyril1/cineverse-desktop/releases/download";
+const RELEASE_FILES = {
+  "v1.1.1": new Set([
+    "Cinverse-Setup-1.1.1-x64.exe",
+    "Cinverse-Setup-1.1.1-ia32.exe",
+    "Cinverse-Portable-1.1.1-x64.exe",
+    "Cinverse-Portable-1.1.1-ia32.exe",
+  ]),
+  "win7-v1.1.1": new Set(["Cinverse-Setup-Win7-32bit.exe"]),
+};
 const DL = {
-  x64: `${R}/v1.1.1/Cinverse-Setup-1.1.1-x64.exe`,
-  ia32: `${R}/v1.1.1/Cinverse-Setup-1.1.1-ia32.exe`,
-  win7: `${R}/win7-v1.1.1/Cinverse-Setup-Win7-32bit.exe`,
-  px64: `${R}/v1.1.1/Cinverse-Portable-1.1.1-x64.exe`,
-  pia32: `${R}/v1.1.1/Cinverse-Portable-1.1.1-ia32.exe`,
+  x64: "/releases/download/v1.1.1/Cinverse-Setup-1.1.1-x64.exe",
+  ia32: "/releases/download/v1.1.1/Cinverse-Setup-1.1.1-ia32.exe",
+  win7: "/releases/download/win7-v1.1.1/Cinverse-Setup-Win7-32bit.exe",
+  px64: "/releases/download/v1.1.1/Cinverse-Portable-1.1.1-x64.exe",
+  pia32: "/releases/download/v1.1.1/Cinverse-Portable-1.1.1-ia32.exe",
 };
 const HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -69,7 +81,7 @@ footer{border-top:1px solid #18233c;padding:34px 0;color:#7d8aa3;display:flex;ju
 <div class="card"><div class="ver">32-BIT</div><h3>Windows 10 / 11 · 32-bit</h3><p class="size">Setup EXE · v1.1.1 · 73 MB · Auto-update</p><a class="btn" href="${DL.ia32}">⬇ Download Setup</a><p class="size" style="margin-top:14px">No install? <a href="${DL.pia32}" style="color:#5eead4;font-weight:700">Portable 32-bit (73 MB)</a></p></div>
 <div class="card"><div class="ver">LEGACY</div><h3>Windows 7 · 32-bit</h3><p class="size">Setup EXE · Win7 Edition · 62 MB</p><a class="btn" href="${DL.win7}">⬇ Download Win7 Setup</a><p class="size" style="margin-top:14px">Made for older PCs that can't run the modern build.</p></div>
 </div>
-<p class="lead" style="margin-top:28px;font-size:14px">Downloads are direct Setup EXE files from GitHub Releases, which also power auto-update. Windows may show a SmartScreen “unknown publisher” note on first install — choose <b>More info → Run anyway</b>. Cinverse is not code-signed yet.</p>
+<p class="lead" style="margin-top:28px;font-size:14px">Downloads are direct Setup EXE files from pc.cinverse.com.ng. Windows may show a SmartScreen “unknown publisher” note on first install — choose <b>More info → Run anyway</b>. Cinverse is not code-signed yet.</p>
 </div></section>
 <section><div class="wrap"><div class="premier"><div><h2>Premier service, everywhere</h2>
 <p>One Cinverse account across phone, web and PC. Your VIP, watchlist and downloads stay in sync with the service you already use — the desktop app is simply the most comfortable seat in the house.</p></div>
@@ -78,13 +90,24 @@ footer{border-top:1px solid #18233c;padding:34px 0;color:#7d8aa3;display:flex;ju
 <div class="req"><div class="card"><h3>Modern build</h3><ul><li>✓ Windows 10 / 11 (64-bit or 32-bit)</li><li>✓ 4 GB RAM recommended</li><li>✓ 300 MB free disk space</li><li>✓ Internet connection for streaming</li></ul></div>
 <div class="card"><h3>Windows 7 build</h3><ul><li>✓ Windows 7 / 8 / 8.1 (32-bit)</li><li>✓ 2 GB RAM minimum</li><li>✓ 250 MB free disk space</li><li>✓ Internet connection for streaming</li></ul></div></div>
 </div></section>
-<footer class="wrap"><span>© Cinverse — Movies, series & live football.</span><span><a href="https://cinverse.com.ng">cinverse.com.ng</a> · <a href="https://github.com/DavidCyril1/cineverse-desktop/releases">All releases</a></span></footer>
+<footer class="wrap"><span>© Cinverse — Movies, series & live football.</span><span><a href="https://cinverse.com.ng">cinverse.com.ng</a> · <a href="#download">All downloads</a></span></footer>
 </body></html>`;
 export default {
   async fetch(request) {
     const url = new URL(request.url);
     if (url.pathname === "/health") return new Response("ok", { headers: { "content-type": "text/plain" } });
-    if (url.pathname === "/download") return Response.redirect(DL.x64, 302);
+    if (url.pathname === "/download") return Response.redirect(new URL(DL.x64, url).toString(), 302);
+    if (url.pathname.startsWith("/releases/download/")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      let tag = "", file = "";
+      try {
+        if (parts.length === 4) { tag = decodeURIComponent(parts[2]); file = decodeURIComponent(parts[3]); }
+      } catch { /* malformed encoding -> 404 below */ }
+      if (RELEASE_FILES[tag]?.has(file)) {
+        return Response.redirect(`${GH_RELEASES}/${tag}/${file}`, 302);
+      }
+      return new Response("Not found", { status: 404, headers: { "content-type": "text/plain" } });
+    }
     return new Response(HTML, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
   },
 };
