@@ -14,14 +14,13 @@ const RELEASE_FILES = {
 const DL = {
   x64: "/releases/download/v1.1.1/Cinverse-Setup-1.1.1-x64.exe",
   ia32: "/releases/download/v1.1.1/Cinverse-Setup-1.1.1-ia32.exe",
-  win7: "/releases/download/win7-v1.1.1/Cinverse-Setup-Win7-32bit.exe",
   px64: "/releases/download/v1.1.1/Cinverse-Portable-1.1.1-x64.exe",
   pia32: "/releases/download/v1.1.1/Cinverse-Portable-1.1.1-ia32.exe",
 };
 const HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cinverse for PC — Download for Windows</title>
-<meta name="description" content="Download Cinverse for Windows PC. Windows 10/11 64-bit and 32-bit, plus Windows 7 edition.">
+<meta name="description" content="Download Cinverse for Windows PC. Windows 10/11 64-bit and 32-bit.">
 <link rel="icon" href="https://cinverse.com.ng/cinverse-logo.png">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0b0e14;color:#e8ecf3;line-height:1.6}
@@ -52,13 +51,11 @@ footer a{color:#7d8aa3}
 <div class="cards">
 <div class="card"><h3>Windows 10 / 11 — 64-bit</h3><p>Recommended for most PCs.<br>Setup EXE · v1.1.1 · 79 MB · Auto-update</p><a class="btn" href="${DL.x64}">Download Setup</a><p class="portable">No install: <a href="${DL.px64}">Portable 64-bit (79 MB)</a></p></div>
 <div class="card"><h3>Windows 10 / 11 — 32-bit</h3><p>For older 32-bit Windows 10/11 PCs.<br>Setup EXE · v1.1.1 · 73 MB · Auto-update</p><a class="btn alt" href="${DL.ia32}">Download Setup</a><p class="portable">No install: <a href="${DL.pia32}">Portable 32-bit (73 MB)</a></p></div>
-<div class="card"><h3>Windows 7 — 32-bit</h3><p>Legacy edition for Windows 7 / 8 / 8.1.<br>Setup EXE · Win7 Edition · 62 MB</p><a class="btn alt" href="${DL.win7}">Download Win7 Setup</a></div>
 </div>
 <p class="note">Not sure which one? Most modern PCs are 64-bit. Windows may show a SmartScreen “unknown publisher” warning on first install — choose <b>More info → Run anyway</b>. Cinverse is not code-signed yet.</p>
 <h2>System requirements</h2>
 <div class="req">
 <div><b>Modern build</b><ul><li>Windows 10 / 11 (64-bit or 32-bit)</li><li>4 GB RAM recommended</li><li>300 MB free disk space</li><li>Internet connection for streaming</li></ul></div>
-<div><b>Windows 7 build</b><ul><li>Windows 7 / 8 / 8.1 (32-bit)</li><li>2 GB RAM minimum</li><li>250 MB free disk space</li><li>Internet connection for streaming</li></ul></div>
 </div>
 </main>
 <footer class="wrap"><span>© Cinverse</span><span><a href="https://cinverse.com.ng">Watch online</a></span></footer>
