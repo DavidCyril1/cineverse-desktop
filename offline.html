@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cinverse</title>
+<style>
+  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#0b0f14;color:#e8eef4;font-family:Segoe UI,system-ui,sans-serif;text-align:center}
+  .box{max-width:420px;padding:32px}
+  img{width:96px;height:96px;border-radius:20px}
+  h1{font-size:24px;margin:20px 0 8px}
+  p{color:#9fb0c0;line-height:1.5}
+  button{margin-top:18px;background:#0a7668;color:#fff;border:0;border-radius:10px;padding:12px 28px;font-size:16px;cursor:pointer}
+  button:hover{background:#0b8a7a}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="assets/icon.png" alt="Cinverse">
+  <h1>No connection</h1>
+  <p>Cinverse could not reach the internet. Check your connection and try again.</p>
+  <button onclick="location.href='https://cinverse.com.ng'">Retry</button>
+</div>
+<script>
+  window.addEventListener('online', () => location.href = 'https://cinverse.com.ng');
+</script>
+</body>
+</html>

@@ -1,8 +1,28 @@
 # Cinverse Desktop (Windows)
 
-Simple native window around **https://cinverse.com.ng**.
+Official Cinverse Windows app — **https://cinverse.com.ng** in a native
+Electron window, with the Cinverse icon, desktop/Start-menu shortcuts and
+auto-update from GitHub Releases.
 
-Logos taken from the Android app repo (`Cineverse-App` icons).
+## Features
+
+- Movies, series, live football, VIP (Flutterwave checkout opens in-app)
+- Downloads save to `Downloads/Cinverse` with taskbar progress + notification
+- Offline page with automatic retry when connection returns
+- Single instance, remembers window size/position/maximized state
+- External links open in the default browser; Google sign-in stays in-app
+- Secure defaults: `contextIsolation`, `sandbox`, no Node integration
+- Auto-update via GitHub Releases (`electron-updater`)
+
+## Download
+
+Grab the latest from [Releases](https://github.com/DavidCyril1/cineverse-desktop/releases):
+
+- `Cinverse-Setup-<version>.exe` — installer (recommended)
+- `Cinverse-Portable-<version>.exe` — no-install portable
+
+> The app is not code-signed yet, so Windows SmartScreen may warn on first
+> run: click **More info → Run anyway**.
 
 ## Dev
 
@@ -13,16 +33,14 @@ npm start
 
 ## Build Windows .exe
 
-On Windows (or CI with Windows targets):
-
 ```bash
 npm install
 npm run dist
 ```
 
-Outputs in `dist/`:
-- `Cinverse-Setup-1.0.0.exe` — installer
-- `Cinverse-Portable-1.0.0.exe` — portable
+Outputs in `dist/`. CI (`.github/workflows/build-windows.yml`) builds the
+installer + portable on every push to `main` and publishes a GitHub Release
+when a `v*` tag is pushed.
 
 ## Config
 
