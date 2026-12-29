@@ -214,6 +214,9 @@ function createWindow() {
 // --- Auto-update (GitHub Releases) -------------------------------------------------
 function setupAutoUpdate() {
   if (!app.isPackaged) return;
+  // Legacy Windows 7 build must never auto-update to a modern Electron
+  // release (Windows 10+ only, would not run on Windows 7).
+  if (process.env.CINEVERSE_LEGACY_WIN7 === "1") return;
   try {
     const { autoUpdater } = require("electron-updater");
     autoUpdater.autoDownload = true;

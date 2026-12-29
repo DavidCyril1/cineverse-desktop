@@ -26,6 +26,18 @@ Grab the latest from [Releases](https://github.com/DavidCyril1/cineverse-desktop
 > The app is not code-signed yet, so Windows SmartScreen may warn on first
 > run: click **More info → Run anyway**.
 
+### Windows 7/8/8.1 (legacy)
+
+Modern Electron no longer runs on Windows 7/8/8.1, so there is a separate
+legacy build pinned to Electron 22 (the last Windows 7-compatible line):
+
+- `Cinverse-Setup-Win7-32bit.exe` — 32-bit installer for Windows 7/8/8.1,
+  from the [`win7-v1.1.1` release](https://github.com/DavidCyril1/cineverse-desktop/releases/tag/win7-v1.1.1)
+
+Auto-update is disabled in the legacy build so it can never update itself
+into a Windows 10+-only version. Windows 10/11 users should use the regular
+release above.
+
 ## Dev
 
 ```bash

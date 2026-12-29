@@ -1,0 +1,63 @@
+name: Build Windows 7 EXE (legacy)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["win7-v*"]
+    paths:
+      - "main.js"
+      - "main.win7.js"
+      - "preload.js"
+      - "offline.html"
+      - "package.win7.json"
+      - "electron-builder.win7.json"
+      - "scripts/verify-win7-pe.js"
+      - ".github/workflows/build-windows7.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-win7:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Use legacy manifest (Electron 22, last Windows 7 line)
+        shell: pwsh
+        run: |
+          Copy-Item package.win7.json package.json -Force
+          if (Test-Path package-lock.json) { Remove-Item package-lock.json -Force }
+          npm install --no-audit --no-fund
+          node -e "console.log('electron', require('electron/package.json').version)"
+          node -e "console.log('electron-builder', require('electron-builder/package.json').version)"
+      - name: Build Windows 7 32-bit installer
+        run: npm run dist:win7
+      - name: Verify PE32 + Windows 7 subsystem
+        shell: pwsh
+        run: |
+          node scripts/verify-win7-pe.js dist-win7/win-ia32-unpacked/Cinverse.exe dist-win7/Cinverse-Setup-Win7-32bit.exe
+          Get-FileHash dist-win7/Cinverse-Setup-Win7-32bit.exe -Algorithm SHA256
+          Get-Item dist-win7/Cinverse-Setup-Win7-32bit.exe | Select-Object Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Cinverse-Windows7-32bit
+          path: dist-win7/Cinverse-Setup-Win7-32bit.exe
+          if-no-files-found: error
+      - name: Publish release on win7 tag
+        if: startsWith(github.ref, 'refs/tags/win7-v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $notes = "Legacy Cinverse build for Windows 7/8/8.1 32-bit PCs (Electron 22). Windows 10/11 users should use the regular release instead. Auto-update is disabled in this legacy build."
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag dist-win7/Cinverse-Setup-Win7-32bit.exe --clobber
+          } else {
+            gh release create $tag dist-win7/Cinverse-Setup-Win7-32bit.exe --title "Cinverse Windows 7 32-bit ($tag)" --notes $notes
+          }
