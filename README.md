@@ -18,8 +18,10 @@ auto-update from GitHub Releases.
 
 Grab the latest from [Releases](https://github.com/DavidCyril1/cineverse-desktop/releases):
 
-- `Cinverse-Setup-<version>.exe` — installer (recommended)
-- `Cinverse-Portable-<version>.exe` — no-install portable
+- `Cinverse-Setup-<version>-x64.exe` — 64-bit installer (recommended for most PCs)
+- `Cinverse-Setup-<version>-ia32.exe` — 32-bit installer (older PCs)
+- `Cinverse-Portable-<version>-x64.exe` — 64-bit no-install portable
+- `Cinverse-Portable-<version>-ia32.exe` — 32-bit no-install portable
 
 > The app is not code-signed yet, so Windows SmartScreen may warn on first
 > run: click **More info → Run anyway**.
